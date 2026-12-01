@@ -1,0 +1,37 @@
+version 1.0
+
+time "time todos":
+    vendedores todos
+
+carteira "carteira todos":
+    clientes carteirafixa("time todos")
+
+parametros "ativos para o vendedor e inadimplentes a cada 14 dias":
+    da carteira("carteira todos")
+    quando ativos para o vendedor e inadimplentes
+    frequencia de 14 dias
+    preferencia nos dias uteis
+
+parametros "demais clientes ativos a cada 7 dias":
+    da carteira("carteira todos")
+    quando ativos para o vendedor
+    frequencia de 7 dias
+    preferencia nos dias uteis
+
+parametros "inativos e inadimplentes a cada 30 dias":
+    da carteira("carteira todos")
+    quando inativos para o vendedor e inadimplentes
+    frequencia de 30 dias
+    preferencia nos dias uteis
+
+parametros "demais clientes inativos a cada 14 dias":
+    da carteira("carteira todos")
+    quando inativos para o vendedor
+    frequencia de 14 dias
+    preferencia nos dias uteis
+
+parametros "clientes sem venda a cada 14 dias":
+    da carteira("carteira todos")
+    quando sem vendas
+    frequencia de 14 dias
+    preferencia nos dias uteis

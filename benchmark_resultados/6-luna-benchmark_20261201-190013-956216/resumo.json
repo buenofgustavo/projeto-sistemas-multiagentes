@@ -1,0 +1,22 @@
+{
+  "total": 50,
+  "contagem_status": {
+    "codigo": 49,
+    "esclarecimento": 0,
+    "sem_codigo": 1,
+    "erro": 0
+  },
+  "avaliados_pelo_juiz": 50,
+  "erros_juiz": 0,
+  "contagem_vereditos": {
+    "correto": 45,
+    "parcial": 0,
+    "incorreto": 1,
+    "inconclusivo": 4
+  },
+  "percentual_corretos_total_amostra": 90.0,
+  "percentual_corretos_entre_avaliados": 90.0,
+  "nota_media_0_a_10": 9.782608695652174,
+  "quantidade_com_nota": 46,
+  "aviso": "O índice contém as referências avaliadas. Não mede generalização para regras inéditas. O parecer do LLM é uma avaliação estimada, sem execução GoBR."
+}

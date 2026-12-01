@@ -1,0 +1,37 @@
+version 1.0
+
+time "carteira regional":
+    vendedores porid("99", "645", "693", "729")
+
+time "carteira reativacao":
+    vendedores porid("744", "738")
+
+time "carteira direta":
+    vendedores porid("568", "712")
+
+parametros "Não agendar clientes com compra na empresa nos últimos 30 dias - Carteira Regional":
+    do time("carteira regional")
+    quando recencia de positivacao global em 30 dias
+    nao agendar
+
+parametros "Frequência de 7 dias - Carteira Regional":
+    do time("carteira regional")
+    frequencia de 7 dias
+
+parametros "Clientes com inatividade global superior a 149 dias - Carteira Reativação":
+    do time("carteira reativacao")
+    quando inatividade global maior que 149 dias
+    frequencia de 14 dias
+
+parametros "Clientes sem venda - Carteira Reativação":
+    do time("carteira reativacao")
+    quando sem venda
+    frequencia de 14 dias
+
+parametros "Não agendar os demais clientes - Carteira Reativação":
+    do time("carteira reativacao")
+    nao agendar
+
+parametros "Frequência de 7 dias para todos os clientes - Carteira Direta":
+    do time("carteira direta")
+    frequencia de 7 dias

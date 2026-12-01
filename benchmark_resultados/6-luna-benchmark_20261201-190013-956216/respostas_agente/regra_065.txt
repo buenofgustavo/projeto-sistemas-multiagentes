@@ -1,0 +1,25 @@
+version 1.0
+
+# Regras para Evermax
+time "time televendas":
+    vendedores todostelevendas
+
+carteira "televendas":
+    clientes carteirafixa("time televendas")
+
+parametros "Clientes com atividade de 30 dias":
+    da carteira("televendas")
+    quando atividade de 30 dias
+    frequencia de 14 dias
+    preferencia nos dias uteis
+
+parametros "Clientes com inatividade de 30 dias":
+    da carteira("televendas")
+    quando inatividade de 30 dias
+    frequencia de 28 dias
+    preferencia nos dias uteis
+
+parametros "Demais clientes da carteira":
+    da carteira("televendas")
+    frequencia de 28 dias
+    preferencia nos dias uteis

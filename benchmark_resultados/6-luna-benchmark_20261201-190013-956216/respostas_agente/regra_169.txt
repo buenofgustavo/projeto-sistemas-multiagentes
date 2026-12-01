@@ -1,0 +1,92 @@
+version 1.0
+
+## Definição de times
+
+time "fornecedor":
+    vendedores porid("341")
+    
+time "televendas":
+    vendedores porid("203","466","314","291")
+
+time "televendas_2":
+    vendedores porid("132","232","145")
+
+segmentacao "televendas ruptura de fornecedor":
+    clientes ruptura("fornecedor" para "televendas") de positivacao(7 dias) ou prospects
+    quando adimplentes
+    
+carteira "televendas consumidor":
+    clientes carteirafixa("televendas")
+    quando nao tem venda em 7 dias
+           e adimplentes
+           e nao contido na segmentacao("televendas ruptura de fornecedor")
+
+## Definição das regras
+
+parametros "Clientes Prospects - Ruptura":
+    da segmentacao("televendas ruptura de fornecedor")
+    quando no ciclo de vida prospect com a empresa
+    frequencia de 14 dias
+
+parametros "Clientes Prospects - Carteira":
+    da carteira("televendas consumidor")
+    quando no ciclo de vida prospect com a empresa
+    frequencia de 14 dias
+
+parametros "Ativos com compra nos últimos 30 dias - Ruptura":
+    da segmentacao("televendas ruptura de fornecedor")
+    quando recencia de positivacao global em 30 dias
+    frequencia de 14 dias
+
+parametros "Ativos com compra nos últimos 30 dias - Carteira":
+    da carteira("televendas consumidor")
+    quando recencia de positivacao global em 30 dias
+    frequencia de 14 dias
+
+parametros "Ativos com compra nos últimos 60 dias - Ruptura":
+    da segmentacao("televendas ruptura de fornecedor")
+    quando recencia de positivacao global em 60 dias
+    frequencia de 14 dias
+
+parametros "Ativos com compra nos últimos 60 dias - Carteira":
+    da carteira("televendas consumidor")
+    quando recencia de positivacao global em 60 dias
+    frequencia de 14 dias
+
+parametros "Ativos com compra nos últimos 90 dias - Ruptura":
+    da segmentacao("televendas ruptura de fornecedor")
+    quando recencia de positivacao global em 90 dias
+    frequencia de 14 dias
+
+parametros "Ativos com compra nos últimos 90 dias - Carteira":
+    da carteira("televendas consumidor")
+    quando recencia de positivacao global em 90 dias
+    frequencia de 14 dias
+
+parametros "Clientes inativos - Ruptura":
+    da segmentacao("televendas ruptura de fornecedor")
+    quando recencia de positivacao global entre 90 dias e 180 dias
+    frequencia de 14 dias
+
+parametros "Clientes inativos - Carteira":
+    da carteira("televendas consumidor")
+    quando recencia de positivacao global entre 90 dias e 180 dias
+    frequencia de 14 dias
+
+parametros "Não agendar clientes com compra global nos últimos 7 dias":
+    do time("televendas","televendas_2")
+    quando recencia de positivacao global em 7 dias
+    nao agendar
+
+parametros "Não agendar inadimplentes":
+    do time("televendas","televendas_2")
+    quando inadimplentes
+    nao agendar
+
+parametros "Não agendar demais clientes do primeiro time":
+    do time("televendas")
+    nao agendar
+
+parametros "Freq. de 14 dias para demais clientes do segundo time":
+    do time("televendas_2")
+    frequencia de 14 dias
